@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geolocation Capture</title>
+</head>
+<body>
+    <h1>Click the button to get your location:</h1>
+    <button onclick="getLocation()">Get Location</button>
+    <p id="location-data"></p>
+
+    <script>
+        function getLocation() {
+            // Check if the browser supports the Geolocation API
+            if (navigator.geolocation) {
+                // Ask the user for permission and get the current position
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                document.getElementById("location-data").innerHTML = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function showPosition(position) {
+            // Success callback: Display the coordinates
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            document.getElementById("location-data").innerHTML = 
+                `Latitude: **${lat}**<br>
+                Longitude: **${lon}**`;
+            
+            // Optional: Create a Google Maps link
+            const mapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+            document.getElementById("location-data").innerHTML += 
+                `<br><br><a href="${mapLink}" target="_blank">View on Google Maps</a>`;
+        }
+
+        function showError(error) {
+            // Error callback: Handle permission denied or other errors
+            let message = "";
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    message = "User denied the request for Geolocation.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    message = "Location information is unavailable.";
+                    break;
+                case error.TIMEOUT:
+                    message = "The request to get user location timed out.";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    message = "An unknown error occurred.";
+                    break;
+            }
+            document.getElementById("location-data").innerHTML = message;
+        }
+    </script>
+</body>
+</html>
